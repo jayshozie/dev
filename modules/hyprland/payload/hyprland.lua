@@ -306,10 +306,10 @@ hl.bind(
 -- )
 
 ---@TODO: hyprlock crashes. wait until FIX
--- hl.bind(
---   mainMod .. " + SHIFT + L",
---   hl.dsp.exec_cmd("hyprlock")
--- )
+hl.bind(
+  mainMod .. " + SHIFT + L",
+  hl.dsp.exec_cmd("hyprlock")
+)
 
 hl.bind(
   "switch:on:Lid Switch",
