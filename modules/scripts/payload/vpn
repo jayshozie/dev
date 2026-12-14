@@ -20,6 +20,7 @@ source "${DEV_ENV}/lib/ansi-escapes"
 export VPN_DEBUG=0
 export PROG_NAME='VPN'
 
+# TODO: Rewrite with better UX.
 main() {
     local arg is_active
     for arg in "$@"; do
