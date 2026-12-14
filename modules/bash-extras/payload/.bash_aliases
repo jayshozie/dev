@@ -45,6 +45,7 @@ alias project-tracker='systemctl enable postgresql.service || systemctl start po
 alias bat-update='bat cache --build'
 alias test-gpg='gpg-connect-agent reloadagent /bye && echo "test" | gpg --clearsign > /dev/null'
 alias restart-waybar='pkill waybar; /home/jaysh/src/upstream/waybar/build/waybar 2>/dev/null 1>/dev/null & disown'
+alias yt='yt-dlp'
 
 # i like it this way
 alias ll='eza -liah --git'
