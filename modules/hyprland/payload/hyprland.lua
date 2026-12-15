@@ -238,47 +238,58 @@ hl.device({
 -----------------
 -- Keybindings --
 -----------------
+-- Open tmux
 local mainMod = "SUPER"
 hl.bind(
   mainMod .. " + T",
   hl.dsp.exec_cmd(terminal .. ' -e tmux attach')
 )
+-- Open the Alacritty w/o tmux
 hl.bind(
   mainMod .. " + SHIFT + T",
   hl.dsp.exec_cmd(terminal)
 )
+-- Close the active window
 hl.bind(
   mainMod .. " + C",
   hl.dsp.window.close()
 )
+-- Shutdown hyprland
 -- hl.bind(
 --   mainMod .. ' + M',
 --   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 -- )
+-- Open the file manager
 hl.bind(
   mainMod .. " + E",
   hl.dsp.exec_cmd(fileManager)
 )
+-- Toggle float
 hl.bind(
   mainMod .. " + V",
   hl.dsp.window.float({ action = "toggle" })
 )
+-- Run `rofi -show drun`
 hl.bind(
   mainMod .. " + R",
   hl.dsp.exec_cmd(menu)
 )
+-- Toggle pseudo
 hl.bind(
   mainMod .. " + P",
   hl.dsp.window.pseudo({ action = "toggle" })
 )
+-- Toggle split
 hl.bind(
   mainMod .. " + SHIFT + J",
   hl.dsp.layout("togglesplit") -- @FIXME: may be deprecated, test needed
 )
+-- Run the browser
 hl.bind(
   mainMod .. " + B",
   hl.dsp.exec_cmd(browser)
 )
+-- Take a screenshot
 hl.bind(
   mainMod .. " + SHIFT + S",
   hl.dsp.exec_cmd(
@@ -287,14 +298,17 @@ hl.bind(
       .. "/screenshot_$(date +%Y%m%d_%H%M%S).png | wl-copy"
   )
 )
+-- Show the clipboard history
 hl.bind(
   mainMod .. " + SHIFT + C",
   hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy")
 )
+-- Toggle window fullscreen
 hl.bind(
   mainMod .. " + F",
   hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" })
 )
+-- Run hyprpicker color picker
 hl.bind(
   mainMod .. " + ALT + C",
   hl.dsp.exec_cmd("hyprpicker -n -a -f hex")
@@ -304,13 +318,12 @@ hl.bind(
 --   mainMod .. ' + SHIFT + Z',
 --   hl.dsp.exec_cmd('')
 -- )
-
----@TODO: hyprlock crashes. wait until FIX
+-- Run hyprlock
 hl.bind(
   mainMod .. " + SHIFT + L",
   hl.dsp.exec_cmd("hyprlock")
 )
-
+-- Run hyprlock when the laptop lid is closed
 hl.bind(
   "switch:on:Lid Switch",
   hl.dsp.exec_cmd("hyprlock"),
@@ -335,6 +348,7 @@ hl.bind(
   hl.dsp.focus({ direction = "d" })
 )
 for workspace = 1, 10 do
+    -- Change focus
   local key = workspace % 10
   hl.bind(
     mainMod .. " + " .. key,
@@ -342,6 +356,7 @@ for workspace = 1, 10 do
       workspace = workspace,
     })
   )
+  -- Move the active window to a workspace
   hl.bind(
     mainMod .. " + SHIFT + " .. key,
     hl.dsp.window.move({
@@ -351,7 +366,7 @@ for workspace = 1, 10 do
   )
 
   -- oh my god thank god this exists
-  -- send workspace to builtin_monitor
+  -- Send workspace to builtin_monitor
   hl.bind(
     mainMod .. " + CTRL + " .. key,
     hl.dsp.workspace.move({
@@ -359,7 +374,7 @@ for workspace = 1, 10 do
       monitor = builtin_monitor
     })
   )
-  -- send workspace to external monitor
+  -- Send workspace to external monitor
   hl.bind(
     mainMod .. " + CTRL + SHIFT + " .. key,
     hl.dsp.workspace.move({
@@ -368,6 +383,7 @@ for workspace = 1, 10 do
     })
   )
 end
+-- Swap the workspaces in monitor 1 and 2
 hl.bind(
   mainMod .. " + SHIFT + W",
   hl.dsp.workspace.swap_monitors({
@@ -375,6 +391,7 @@ hl.bind(
     monitor2 = external_monitor
   })
 )
+-- Move the window around with the mouse when mainMod and LMB is pressed
 hl.bind(
   mainMod .. " + mouse:272", -- LMB
   hl.dsp.window.drag(),
@@ -382,6 +399,7 @@ hl.bind(
     mouse = true,
   }
 )
+-- Resize the window with the mouse when mainMod and RMB is pressed
 hl.bind(
   mainMod .. " + mouse:273", -- RMB
   hl.dsp.window.resize(),
@@ -389,22 +407,7 @@ hl.bind(
     mouse = true,
   }
 )
-hl.bind(
-  "XF86AudioRaiseVolume",
-  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),
-  { -- options
-    repeating = true,
-    locked = true,
-  }
-)
-hl.bind(
-  "XF86AudioLowerVolume",
-  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-  { -- options
-    repeating = true,
-    locked = true,
-  }
-)
+-- Mute output audio via FN+F5
 hl.bind(
   "XF86AudioMute",
   hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
@@ -413,15 +416,34 @@ hl.bind(
     locked = true,
   }
 )
+-- Volume down 5% via FN+F6
 hl.bind(
-  "XF86AudioMicMute",
-  hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+  "XF86AudioLowerVolume",
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
   { -- options
     repeating = true,
     locked = true,
   }
 )
--- Brightness doesn't work on HP OMEN MAX 16 right now.
+-- Volume up 5% via FN+F7
+hl.bind(
+  "XF86AudioRaiseVolume",
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),
+  { -- options
+    repeating = true,
+    locked = true,
+  }
+)
+-- XF86AudioMicMute FN key doesn't exist on HP Omen Max laptop keyboards
+-- hl.bind(
+--   "XF86AudioMicMute",
+--   hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+--   { -- options
+--     repeating = true,
+--     locked = true,
+--   }
+-- )
+-- Brightness doesn't work on HP Omen Max with the built-in monitor
 -- hl.bind(
 --   'XF86MonBrightnessUp',
 --   hl.dsp.exec_cmd('brightnessctl -e4 -n2 set 5%+')
@@ -430,6 +452,8 @@ hl.bind(
 --   'XF86MonBrightnessDown',
 --   hl.dsp.exec_cmd('brightnessctl -e4 -n2 set 5%-')
 -- )
+
+-- Spotify controls
 local playerctl = "playerctl"
 local playerctl_next = playerctl .. " next"
 local playerctl_next_spotify = playerctl_next .. " --player spotify"
@@ -472,6 +496,7 @@ hl.bind(
     locked = true,
   }
 )
+-- Player play with FN+F8
 hl.bind("XF86AudioPlay",
   hl.dsp.exec_cmd(playerctl_helper),
   { -- options
@@ -479,6 +504,7 @@ hl.bind("XF86AudioPlay",
     locked = true,
   }
 )
+-- Player pause with FN+F8
 hl.bind("XF86AudioPause",
   hl.dsp.exec_cmd(playerctl_helper),
   { -- options
@@ -490,19 +516,20 @@ hl.bind("XF86AudioPause",
 ------------------------
 -- Special Workspaces --
 ------------------------
--- hl.workspace_rule({
---   workspace = "special:spotify",
---   default = false,
---   default_name = "Spotify",
---   gaps_in = 10,
---   gaps_out = 20,
--- })
--- hl.bind(mainMod .. " + SHIFT + M",
---   hl.dsp.window.move({ workspace = "special:spotify" })
--- )
--- hl.bind(mainMod .. " + S",
---   hl.dsp.workspace.toggle_special("spotify"),
--- )
+hl.workspace_rule({
+  workspace = "special:spotify",
+  default = false,
+  default_name = "Spotify",
+  gaps_in = 20,
+  gaps_out = 40,
+  on_created_empty = "spotify-launcher",
+})
+hl.bind(mainMod .. " + SHIFT + M",
+  hl.dsp.window.move({ workspace = "special:spotify" })
+)
+hl.bind(mainMod .. " + M",
+  hl.dsp.workspace.toggle_special("spotify")
+)
 -- stylua: ignore end
 
 ----------------------------
