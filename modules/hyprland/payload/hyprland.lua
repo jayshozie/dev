@@ -512,7 +512,6 @@ hl.bind("XF86AudioPause",
     locked = true,
   }
 )
----@TODO: Doesn't work, because spotify-launcher is explicitly XWayland. Uncomment when available.
 ------------------------
 -- Special Workspaces --
 ------------------------
@@ -522,10 +521,33 @@ hl.workspace_rule({
   default_name = "Spotify",
   gaps_in = 20,
   gaps_out = 40,
-  on_created_empty = "spotify-launcher",
 })
+-- stylua: ignore end
+local workspace_programs = {
+  ["special:spotify"] = { "spotify-launcher", {} },
+}
+hl.on("workspace.created", function(ws)
+  if not ws.is_empty then
+    return
+  end
+
+  local program = workspace_programs[ws.addressable_name]
+  if not program then
+    return
+  end
+  local cmd, rules = table.unpack(program)
+  local shallow_rules = {}
+  for k, v in pairs(rules) do
+    shallow_rules[k] = v
+  end
+  shallow_rules.workspace = ws.addressable_name .. " silent"
+  hl.exec_cmd(cmd, shallow_rules)
+end)
+-- stylua: ignore start
 hl.bind(mainMod .. " + SHIFT + M",
-  hl.dsp.window.move({ workspace = "special:spotify" })
+  hl.dsp.window.move(
+      { workspace = "special:spotify" }
+  )
 )
 hl.bind(mainMod .. " + M",
   hl.dsp.workspace.toggle_special("spotify")
