@@ -26,6 +26,7 @@
     ],
     "modules-center": ["clock"],
     "modules-right": [
+        "temperature",
         "custom/kb",
         // "custom/rec",
         "custom/rss",
@@ -95,6 +96,13 @@
             "on-click-right": "shift_down",
             "on-click-middle": "mode",
         }
+    },
+    "temperature": {
+        "thermal-zone": 4,
+        "warning-threshold": 85,
+        "critical-threshold": 99,
+        "interval": 1,
+        "format": "CPU: {temperatureC}°C"
     },
     "custom/spotify": {
         "exec": "/home/jaysh/.local/bin/scripts/waybar-spotify.sh",

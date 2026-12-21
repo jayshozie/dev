@@ -38,6 +38,7 @@ hl.monitor({
   scale = 1.33,
   transform = 0,
 })
+-- External 1080p Monitor
 hl.monitor({
   output = external_monitor,
   mode = "1920x1080@60",
@@ -45,6 +46,17 @@ hl.monitor({
   scale = 1,
   transform = 0,
 })
+-- TV at an Airbnb. This is here as a reminder for me to think about refresh
+-- rates when there are problems with external monitors. Took me over 30 minutes
+-- to realize that it simply didn't support 1080p@60, because the TV *did*
+-- report 1080p@60 as a valid configuration. Fuck Arcelik/Beko.
+-- hl.monitor({
+--     output = "HDMI-A-1",
+--     mode = "1920x1080@30",
+--     position = "auto-up",
+--     scale = 1,
+--     transform = 0,
+-- })
 
 ---------------------
 -- Workspace Rules --

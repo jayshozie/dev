@@ -46,7 +46,8 @@ tooltip {
 #custom-net,
 #bluetooth.off,
 #custom-stopped,
-#custom-rec {
+#custom-rec,
+#temperature {
     background-color: #24283b;
     color: #c0caf5;
 
