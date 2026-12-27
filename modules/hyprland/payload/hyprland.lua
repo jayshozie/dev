@@ -51,7 +51,7 @@ hl.monitor({
 -- to realize that it simply didn't support 1080p@60, because the TV *did*
 -- report 1080p@60 as a valid configuration. Fuck Arcelik/Beko.
 -- hl.monitor({
---     output = "HDMI-A-1",
+--     output = external_monitor,
 --     mode = "1920x1080@30",
 --     position = "auto-up",
 --     scale = 1,
@@ -205,7 +205,8 @@ hl.config({
     kb_layout = "us,tr",
     kb_variant = "dvorak",
     kb_model = "",
-    kb_options = "grp:alt_shift_toggle",
+    kb_options = "",
+    -- kb_options = "grp:alt_shift_toggle",
     kb_rules = "",
 
     numlock_by_default = true,
@@ -251,59 +252,59 @@ hl.device({
 -- Keybindings --
 -----------------
 -- Open tmux
-local mainMod = "SUPER"
+local main_mod = "SUPER"
 hl.bind(
-  mainMod .. " + T",
+  main_mod .. " + T",
   hl.dsp.exec_cmd(terminal .. ' -e tmux attach')
 )
 -- Open the Alacritty w/o tmux
 hl.bind(
-  mainMod .. " + SHIFT + T",
+  main_mod .. " + SHIFT + T",
   hl.dsp.exec_cmd(terminal)
 )
 -- Close the active window
 hl.bind(
-  mainMod .. " + C",
+  main_mod .. " + C",
   hl.dsp.window.close()
 )
 -- Shutdown hyprland
 -- hl.bind(
---   mainMod .. ' + M',
+--   main_mod .. ' + M',
 --   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 -- )
 -- Open the file manager
 hl.bind(
-  mainMod .. " + E",
+  main_mod .. " + E",
   hl.dsp.exec_cmd(fileManager)
 )
 -- Toggle float
 hl.bind(
-  mainMod .. " + V",
+  main_mod .. " + V",
   hl.dsp.window.float({ action = "toggle" })
 )
 -- Run `rofi -show drun`
 hl.bind(
-  mainMod .. " + R",
+  main_mod .. " + R",
   hl.dsp.exec_cmd(menu)
 )
 -- Toggle pseudo
 hl.bind(
-  mainMod .. " + P",
+  main_mod .. " + P",
   hl.dsp.window.pseudo({ action = "toggle" })
 )
 -- Toggle split
 hl.bind(
-  mainMod .. " + SHIFT + J",
+  main_mod .. " + SHIFT + J",
   hl.dsp.layout("togglesplit") -- @FIXME: may be deprecated, test needed
 )
 -- Run the browser
 hl.bind(
-  mainMod .. " + B",
+  main_mod .. " + B",
   hl.dsp.exec_cmd(browser)
 )
 -- Take a screenshot
 hl.bind(
-  mainMod .. " + SHIFT + S",
+  main_mod .. " + SHIFT + S",
   hl.dsp.exec_cmd(
     'grim -g "$(slurp)" - | tee '
       .. screenshots
@@ -312,27 +313,31 @@ hl.bind(
 )
 -- Show the clipboard history
 hl.bind(
-  mainMod .. " + SHIFT + C",
+  main_mod .. " + SHIFT + C",
   hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy")
 )
 -- Toggle window fullscreen
 hl.bind(
-  mainMod .. " + F",
+  main_mod .. " + F",
   hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" })
 )
 -- Run hyprpicker color picker
 hl.bind(
-  mainMod .. " + ALT + C",
+  main_mod .. " + ALT + C",
   hl.dsp.exec_cmd("hyprpicker -n -a -f hex")
 )
 -- Free Keybind to Use
 -- hl.bind(
---   mainMod .. ' + SHIFT + Z',
+--   main_mod .. ' + SHIFT + Z',
 --   hl.dsp.exec_cmd('')
 -- )
 -- Run hyprlock
 hl.bind(
-  mainMod .. " + SHIFT + L",
+  main_mod .. " + BACKSPACE",
+  hl.dsp.exec_cmd("hyprctl switchxkblayout all next")
+)
+hl.bind(
+  main_mod .. " + SHIFT + L",
   hl.dsp.exec_cmd("hyprlock")
 )
 -- Run hyprlock when the laptop lid is closed
@@ -344,33 +349,33 @@ hl.bind(
   }
 )
 hl.bind(
-  mainMod .. " + H",
+  main_mod .. " + H",
   hl.dsp.focus({ direction = "l" })
 )
 hl.bind(
-  mainMod .. " + L",
+  main_mod .. " + L",
   hl.dsp.focus({ direction = "r" })
 )
 hl.bind(
-  mainMod .. " + K",
+  main_mod .. " + K",
   hl.dsp.focus({ direction = "u" })
 )
 hl.bind(
-  mainMod .. " + J",
+  main_mod .. " + J",
   hl.dsp.focus({ direction = "d" })
 )
 for workspace = 1, 10 do
     -- Change focus
   local key = workspace % 10
   hl.bind(
-    mainMod .. " + " .. key,
+    main_mod .. " + " .. key,
     hl.dsp.focus({
       workspace = workspace,
     })
   )
   -- Move the active window to a workspace
   hl.bind(
-    mainMod .. " + SHIFT + " .. key,
+    main_mod .. " + SHIFT + " .. key,
     hl.dsp.window.move({
       workspace = workspace,
       follow = false,
@@ -380,7 +385,7 @@ for workspace = 1, 10 do
   -- oh my god thank god this exists
   -- Send workspace to builtin_monitor
   hl.bind(
-    mainMod .. " + CTRL + " .. key,
+    main_mod .. " + CTRL + " .. key,
     hl.dsp.workspace.move({
       workspace = workspace,
       monitor = builtin_monitor
@@ -388,7 +393,7 @@ for workspace = 1, 10 do
   )
   -- Send workspace to external monitor
   hl.bind(
-    mainMod .. " + CTRL + SHIFT + " .. key,
+    main_mod .. " + CTRL + SHIFT + " .. key,
     hl.dsp.workspace.move({
       workspace = workspace,
       monitor = external_monitor
@@ -397,23 +402,23 @@ for workspace = 1, 10 do
 end
 -- Swap the workspaces in monitor 1 and 2
 hl.bind(
-  mainMod .. " + SHIFT + W",
+  main_mod .. " + SHIFT + W",
   hl.dsp.workspace.swap_monitors({
     monitor1 = builtin_monitor,
     monitor2 = external_monitor
   })
 )
--- Move the window around with the mouse when mainMod and LMB is pressed
+-- Move the window around with the mouse when main_mod and LMB is pressed
 hl.bind(
-  mainMod .. " + mouse:272", -- LMB
+  main_mod .. " + mouse:272", -- LMB
   hl.dsp.window.drag(),
   { -- options
     mouse = true,
   }
 )
--- Resize the window with the mouse when mainMod and RMB is pressed
+-- Resize the window with the mouse when main_mod and RMB is pressed
 hl.bind(
-  mainMod .. " + mouse:273", -- RMB
+  main_mod .. " + mouse:273", -- RMB
   hl.dsp.window.resize(),
   { -- options
     mouse = true,
@@ -556,12 +561,12 @@ hl.on("workspace.created", function(ws)
   hl.exec_cmd(cmd, shallow_rules)
 end)
 -- stylua: ignore start
-hl.bind(mainMod .. " + SHIFT + M",
+hl.bind(main_mod .. " + SHIFT + M",
   hl.dsp.window.move(
       { workspace = "special:spotify" }
   )
 )
-hl.bind(mainMod .. " + M",
+hl.bind(main_mod .. " + M",
   hl.dsp.workspace.toggle_special("spotify")
 )
 -- stylua: ignore end

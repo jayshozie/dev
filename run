@@ -198,6 +198,9 @@ for m in modules/*; do
     else
         RSYNC_FLAGS="-acu"
     fi
+    if [[ $DEST == '/etc' || $DEST == /etc/* ]]; then
+        RSYNC_FLAGS+=" --chown=root:root"
+    fi
 
     # Safety Logic: If we are targeting a subfolder (like alacritty), we can
     # clean old files. If we are targeting HOME, we MUST NOT delete extraneous

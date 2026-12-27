@@ -34,13 +34,13 @@ return {
       pattern = "*",
       callback = function(args)
         -- 1. Check file size to avoid locking up the editor on massive files
-        local max_filesize = 100 * 1024 -- 100 KB
-        local ok, stats =
-          pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(args.buf))
-        if ok and stats and stats.size > max_filesize then
+        -- local max_filesize = 100 * 1024 -- 100 KB
+        -- local ok, stats =
+        --   pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(args.buf))
+        -- if ok and stats and stats.size > max_filesize then
           -- Abort Tree-sitter attachment for large files
-          return
-        end
+        --   return
+        -- end
         -- 2. Safely attempt to start Tree-sitter
         -- pcall catches the missing parser error, allowing a quiet fallback
         pcall(vim.treesitter.start, args.buf)

@@ -138,9 +138,9 @@
     },
     "custom/net": {
         "format": "{}",
-        "exec": "/home/jaysh/.local/bin/scripts/waybar-net.sh",
+        "exec": "/home/jaysh/.local/bin/scripts/waynet",
         "return-type": "json",
-        "inteval": 1,
+        "restart-interval": 1,
     },
     "network": {
         "format": "{ifname}",
@@ -170,9 +170,12 @@
             "warning": 30,
             "critical": 15,
         },
-        "format": "{icon}  {capacity}%",
-        "format-charging": "󱐥 {capacity}%",
-        "format-icons": ["", "", "", "", ""]
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% {icon}",
+        "format-icons": {
+            "default": [ "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹" ],
+            "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        }
     },
     "tray": {
         "icon-size": 11,

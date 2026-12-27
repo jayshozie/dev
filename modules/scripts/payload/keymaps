@@ -16,9 +16,9 @@
 
 main() {
 cat<<-EOF
-Line  Word  Char      Word  Line
---------------------------------
-C-a   M-b   C-b C-f   M-f   C-e
+Line  Word  Char  Char  Word  Line
+----------------------------------
+C-a   M-b   C-b   C-f   M-f   C-e
 
 EOF
 }
