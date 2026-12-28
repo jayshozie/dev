@@ -38,7 +38,7 @@ return {
         -- local ok, stats =
         --   pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(args.buf))
         -- if ok and stats and stats.size > max_filesize then
-          -- Abort Tree-sitter attachment for large files
+        -- Abort Tree-sitter attachment for large files
         --   return
         -- end
         -- 2. Safely attempt to start Tree-sitter

@@ -411,6 +411,67 @@ return {
       end
 
       -----------------------
+      -- vscode-html-language-server (HTML)
+      -----------------------
+      vim.lsp.config["html"] = {
+        cmd = { "vscode-html-language-server", "--stdio" },
+        filetypes = { "html", "templ" },
+        root_markers = { "package.json", ".git" },
+        on_attach = on_attach,
+        capabilities = capabilities,
+        init_options = {
+          provideFormatter = true,
+          embeddedLanguages = { css = true, javascript = true },
+          configurationSection = { "html", "css", "javascript" },
+        },
+      }
+      if vim.fn.executable("vscode-html-language-server") == 1 then
+        vim.lsp.enable("html")
+      end
+      -----------------------
+      -- vscode-css-language-server (CSS/SCSS/LESS)
+      -----------------------
+      vim.lsp.config["cssls"] = {
+        cmd = { "vscode-css-language-server", "--stdio" },
+        filetypes = { "css", "scss", "less" },
+        root_markers = { "package.json", ".git" },
+        on_attach = on_attach,
+        capabilities = capabilities,
+        init_options = {
+          provideFormatter = true,
+        },
+        settings = {
+          css = { validate = true },
+          scss = { validate = true },
+          less = { validate = true },
+        },
+      }
+      if vim.fn.executable("vscode-css-language-server") == 1 then
+        vim.lsp.enable("cssls")
+      end
+      -----------------------
+      -- vscode-json-language-server (JSON/JSONC)
+      -----------------------
+      vim.lsp.config["jsonls"] = {
+        cmd = { "vscode-json-language-server", "--stdio" },
+        filetypes = { "json", "jsonc" },
+        root_markers = { ".git" },
+        on_attach = on_attach,
+        capabilities = capabilities,
+        init_options = {
+          provideFormatter = true,
+        },
+        settings = {
+          json = {
+            validate = { enable = true },
+          },
+        },
+      }
+      if vim.fn.executable("vscode-json-language-server") == 1 then
+        vim.lsp.enable("jsonls")
+      end
+
+      -----------------------
       -- Bash LS (Bash)
       -----------------------
       vim.lsp.config["bash-language-server"] = {
@@ -457,54 +518,6 @@ return {
       if vim.fn.executable("harper-ls") == 1 then
         vim.lsp.enable("harper-ls")
       end
-
-      -----------------------
-      -- Kakehashi (Injected Code Checker)
-      -----------------------
-      -- vim.lsp.config.kakehashi = {
-      --     cmd = { "kakehashi" },
-      --     on_attach = on_attach,
-      --     capabilities = capabilities,
-      --     root_markers = { ".git", "Cargo.toml", "pyproject.toml", "." },
-      --     filetypes = {
-      --         "markdown",
-      --         "gitcommit",
-      --         "text",
-      --     },
-      --     init_options = {
-      --         languages = {
-      --             markdown = {
-      --                 bridge = {
-      --                     python = { enabled = true },
-      --                     rust = { enabled = true },
-      --                     lua = { enabled = true },
-      --                 },
-      --             },
-      --         },
-      --         languageServers = {
-      --             ["rust-analyzer"] = {
-      --                 cmd = { "rust-analyzer" },
-      --                 languages = { "rust" },
-      --                 workspaceType = "cargo",
-      --             },
-      --             ["pyright"] = {
-      --                 cmd = { "pyright-langserver", "--stdio" },
-      --                 languages = { "python" },
-      --             },
-      --             ["lua-language-server"] = {
-      --                 cmd = { "lua-language-server" },
-      --                 languages = { "lua" },
-      --             },
-      --             ["clangd"] = {
-      --             },
-      --         },
-      --     },
-      --     settings = {
-      --     },
-      -- }
-      -- if vim.fn.executable("kakehashi") == 1 then
-      --     vim.lsp.enable("kakehashi")
-      -- end
 
       -----------------------
       -- ltex-plus (LaTeX)
