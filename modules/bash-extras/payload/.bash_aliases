@@ -31,6 +31,7 @@ alias gd='git diff'
 alias gds='git diff --staged'
 
 # programs
+alias tilde='ssh jayshozie@tilde.town'
 alias ..='cd ..'
 alias copy='wl-copy'
 alias img='imv'
