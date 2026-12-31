@@ -537,6 +537,7 @@ return {
       ----------------------
       vim.lsp.config["texlab"] = {
         cmd = { "texlab", "run" },
+        filetypes = { "tex", "plaintex", "bib", "markdown" },
         on_attach = on_attach,
         capabilities = capabilities,
 
