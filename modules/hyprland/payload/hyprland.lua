@@ -82,6 +82,9 @@ local fileManager = "thunar"
 local menu = "rofi -show drun"
 local browser = "librewolf"
 local waybar = src .. "/upstream/waybar/build/waybar"
+local notif_daemon = "mako"
+local auth_agent = "/usr/bin/rofi-polkit-agent"
+local wallpaper_mgr = "hyprpaper"
 
 ---------------
 -- Autostart --
@@ -92,19 +95,18 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("alacritty -e tmux new-session -A -s dev")
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
   hl.exec_cmd(waybar)
-  hl.exec_cmd("mako") -- notification daemon
-  hl.exec_cmd("/usr/bin/rofi-polkit-agent") -- auth agent
-  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd(notif_daemon) -- notification daemon
+  hl.exec_cmd(auth_agent) -- auth agent
+  hl.exec_cmd(wallpaper_mgr) -- wallpaper manager
   hl.exec_cmd("hypridle")
-  hl.exec_cmd('cd "${XDG_DATA_HOME}/actual-budgeting" && actual-server')
-  hl.exec_cmd("actual-server") -- budgeting program's server
+  hl.exec_cmd('cd "${XDG_DATA_HOME}/actual-budgeting" && actual-server') -- budgeting program's server
   hl.exec_cmd("wl-paste --watch cliphist store") -- cliphist
   hl.exec_cmd("sleep 3 && bluetoothctl connect 8C:0D:D9:19:43:B3")
   hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "Tokyonight-Dark"') -- for GTK3 apps
   hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"') -- for GTK4 apps
   -- hl.exec_cmd('protonvpn-app')
   ---@TODO: Uncomment the line below when support is added.
-  -- hl.exec_cmd('hyprsession')
+  hl.exec_cmd("hypr-session restore")
 end)
 -- stylua: ignore end
 

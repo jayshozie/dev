@@ -12,23 +12,23 @@ create_dirs() {
     local module_name is_payload existing_module_names
 
     # module name
-    log "[GEN-MODULE] What will the new module be named?"
+    log "[NEW-MODULE] What will the new module be named?"
     read -r module_name
     if [[ -z $module_name ]]; then
-        log "${ERR}[GEN-MODULE] [ERROR] Module name can't be empty!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] Module name can't be empty!${RESET}"
         return 1
     fi
     # check whether a module with the same name exists
     for m in modules/*; do
         m=$(basename "$m")
         if [[ $module_name == $m ]]; then
-            log "${ERR}[GEN-MODULE] [ERROR] Module with name $module_name exists!${RESET}"
+            log "${ERR}[NEW-MODULE] [ERROR] Module with name $module_name exists!${RESET}"
             return 1
         fi
     done
 
     # will there be a payload?
-    log "[GEN-MODULE] Will there be a payload? [Y/n]"
+    log "[NEW-MODULE] Will there be a payload? [Y/n]"
     read is_payload
     is_payload=${is_payload:-'y'}
     if [[ $is_payload == 'y' || $is_payload == 'Y' ]]; then
@@ -36,7 +36,7 @@ create_dirs() {
     elif [[ $is_payload == 'n' || $is_payload == 'N' ]]; then
         mkdir -p "${DEV_ENV}/modules/${module_name}"
     else
-        log "${ERR}[GEN-MODULE] [ERROR] Unknown option!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] Unknown option!${RESET}"
         return 1
     fi
     REPLY="${DEV_ENV}/modules/${module_name}"
@@ -47,12 +47,12 @@ check_sudo() {
     local is_sudo module_dir
     module_dir="$1"
     if [[ -z $module_dir ]]; then
-        log "${ERR}[GEN-MODULE] [ERROR] No module directory supplied!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] No module directory supplied!${RESET}"
         return 1
     fi
 
     # does this module require sudo priveleges?
-    log "[GEN-MODULE] Does this module require sudo priveleges? [y/N]"
+    log "[NEW-MODULE] Does this module require sudo priveleges? [y/N]"
     read is_sudo
     is_sudo=${is_sudo:-'n'}
     if [[ $is_sudo == 'y' || $is_sudo == 'Y' ]]; then
@@ -60,7 +60,7 @@ check_sudo() {
     elif [[ $is_sudo == 'n' || $is_sudo == 'N' ]]; then
         :
     else
-        log "${ERR}[GEN-MODULE] [ERROR] Unknown option!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] Unknown option!${RESET}"
         return 1
     fi
     REPLY="$module_dir"
@@ -71,22 +71,22 @@ create_dest_file() {
     local module_dir answer
     module_dir="$1"
     if [[ -z $module_dir ]]; then
-        log "${ERR}[GEN-MODULE] [ERROR] No module directory supplied!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] No module directory supplied!${RESET}"
         return 1
     fi
     if [[ ! -d "${module_dir}/payload" ]]; then
-        log "${INFO}[GEN-MODULE] This module is configured to not have a payload. Skipping the dest file...${RESET}"
+        log "${INFO}[NEW-MODULE] This module is configured to not have a payload. Skipping the dest file...${RESET}"
         return 0
     fi
 
     # get destination
-    log "[GEN-MODULE] Where is the module's configuration located? (e.g. \${XDG_CONFIG_HOME}/bat)"
+    log "[NEW-MODULE] Where is the module's configuration located? (e.g. \${XDG_CONFIG_HOME}/bat)"
     read -r dest_dir
     if [[ -z $dest_dir ]]; then
-        log "${ERR}[GEN-MODULE] [ERROR] No destination directory supplied!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] No destination directory supplied!${RESET}"
         return 1
     fi
-    log "${WARN}[GEN-MODULE] Is this destination correct? dest: $dest_dir (Y/n)${RESET}"
+    log "${WARN}[NEW-MODULE] Is this destination correct? dest: $dest_dir (Y/n)${RESET}"
     read answer
     answer=${answer:-'y'}
     if [[ $answer == 'y' || $answer == 'Y' ]]; then
@@ -94,7 +94,7 @@ create_dest_file() {
     elif [[ $answer == 'n' || $answer == 'N' ]]; then
         :
     else
-        log "${ERR}[GEN-MODULE] [ERROR] Unknown option!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] Unknown option!${RESET}"
         return 1
     fi
     REPLY="$module_dir"
@@ -106,25 +106,25 @@ create_check_file() {
     module_dir="$1"
     recursed="$2"
     if [[ -z $module_dir ]]; then
-        log "${ERR}[GEN-MODULE] [ERROR] No module directory supplied!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] No module directory supplied!${RESET}"
         return 1
     fi
 
-    log "[GEN-MODULE] What is the name of the binary to be used in the module's check script?"
+    log "[NEW-MODULE] What is the name of the binary to be used in the module's check script?"
     read -r binary_name
     if [[ -z $binary_name ]]; then
-        log "${WARN}[GEN-MODULE] [WARN] You didn't provide a name for the binary. Copying an empty .check script...${RESET}"
-        log "${INFO}[GEN-MODULE] You're strongly recommended to check/customize the check script located at [${module_dir}/.check].${RESET}"
+        log "${WARN}[NEW-MODULE] [WARN] You didn't provide a name for the binary. Copying an empty .check script...${RESET}"
+        log "${INFO}[NEW-MODULE] You're strongly recommended to check/customize the check script located at [${module_dir}/.check].${RESET}"
         cp "${DEV_ENV}/lib/.check-empty" "${module_dir}/.check"
         return 0
     fi
-    log "${WARN}[GEN-MODULE] Is this binary name correct? binary_name: $binary_name (Y/n)${RESET}"
+    log "${WARN}[NEW-MODULE] Is this binary name correct? binary_name: $binary_name (Y/n)${RESET}"
     read answer
     answer=${answer:-'y'}
     if [[ $answer == 'y' || $answer == 'Y' ]]; then
         cp "${DEV_ENV}/lib/.check" "${module_dir}/.check"
         sed -i "s/BINARY_NAME/$binary_name/g" "${module_dir}/.check"
-        log "${INFO}[GEN-MODULE] You're strongly recommended to check/customize the check script located at [${module_dir}/.check].${RESET}"
+        log "${INFO}[NEW-MODULE] You're strongly recommended to check/customize the check script located at [${module_dir}/.check].${RESET}"
     elif [[ $answer == 'n' || $answer == 'N' ]]; then
         if [[ $recursed == 'y' ]]; then
             return 1
@@ -132,13 +132,13 @@ create_check_file() {
             return 1
         fi
     else
-        log "${ERR}[GEN-MODULE] [ERROR] Unknown option!${RESET}"
+        log "${ERR}[NEW-MODULE] [ERROR] Unknown option!${RESET}"
         return 1
     fi
 }
 
 main() {
-    log "${SUCC}[GEN-MODULE] Welcome to module auto-generator gen-module.${RESET}"
+    log "${SUCC}[NEW-MODULE] Welcome to module auto-generator NEW-MODULE.${RESET}"
     local module_dir
 
     if ! create_dirs; then

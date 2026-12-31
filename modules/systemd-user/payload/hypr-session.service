@@ -1,0 +1,8 @@
+[Unit]
+Description=Run hypr-session save
+
+[Service]
+WorkingDirectory=/home/jaysh/
+Type=oneshot
+ExecStart=/home/jaysh/.local/bin/hypr-session save
+SyslogIdentifier=hypr-session
