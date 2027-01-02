@@ -16,21 +16,23 @@
 # --- Global Visuals ---
 sort=-time
 layer=overlay
-background-color=#1a1b26
+background-color=#1a1b26cc
 text-color=#c0caf5
 width=350
 height=150
 border-size=2
-border-color=#bb9af7
+border-color=#3b4261
 border-radius=6
-font=JetBrainsMono Nerd Font 8
+font=JetBrainsMono Nerd Font 10
+max-history=30
 
 # --- Layout ---
-margin=0
-anchor=bottom-right
-padding=15
+outer-margin=12
+margin=8
+anchor=top-center
+padding=12
 icons=1
-max-icon-size=30
+max-icon-size=42
 # Moves icon to left, text to right
 icon-location=left
 markup=1
@@ -60,14 +62,16 @@ default-timeout=2000
 
 # 3. Screenshot Tool (Grim/Slurp usually send as 'grim')
 # Don't group these, I want to see every screenshot confirmation
-[app-name="grim"]
+[app-name=grim]
 group-by=none
 
 # 4. Volume/Brightness (Osd)
 # Make these small and disappear instantly
-[category="osd"]
+[category=osd]
 default-timeout=1000
 border-radius=20
 
+# --- Modes ---
 [mode=dnd]
 invisible=1
+

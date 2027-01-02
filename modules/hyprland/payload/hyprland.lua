@@ -79,7 +79,8 @@ end
 --------------
 local terminal = "alacritty"
 local fileManager = "thunar"
-local menu = "rofi -show drun"
+local drun = "rofi -show drun"
+local notifs = "makoctl history | rofi -dmenu"
 local browser = "librewolf"
 local waybar = src .. "/upstream/waybar/build/waybar"
 local notif_daemon = "mako"
@@ -287,7 +288,11 @@ hl.bind(
 -- Run `rofi -show drun`
 hl.bind(
   main_mod .. " + R",
-  hl.dsp.exec_cmd(menu)
+  hl.dsp.exec_cmd(drun)
+)
+hl.bind(
+  main_mod .. " + SHIFT + N",
+  hl.dsp.exec_cmd(notifs)
 )
 -- Toggle pseudo
 hl.bind(
@@ -536,61 +541,73 @@ hl.bind("XF86AudioPause",
 ------------------------
 local ws_gaps_in = 20
 local ws_gaps_out = 40
-hl.workspace_rule({
-  workspace = "special:spotify",
-  default = false,
-  default_name = "Spotify",
-  gaps_in = ws_gaps_in,
-  gaps_out = ws_gaps_out,
-})
-hl.workspace_rule({
-  workspace = "special:torrent",
-  default = false,
-  default_name = "qBittorrent",
-  gaps_in = ws_gaps_in,
-  gaps_out = ws_gaps_out,
-})
--- stylua: ignore end
 local workspace_programs = {
-  ["special:spotify"] = { "spotify-launcher", {} },
-  ["special:torrent"] = { "qbittorrent", {} },
+  ["special:spotify"] = {
+    ws_name = "spotify",
+    cmd_name = "spotify-launcher",
+    display_name = "Spotify",
+    bind_key = "M",
+    gaps = {
+      i = ws_gaps_in,
+      o = ws_gaps_out,
+    },
+    rules = {},
+  },
+  ["special:torrent"] = {
+    ws_name = "torrent",
+    cmd_name = "qbittorrent",
+    display_name = "qBittorrent",
+    bind_key = "Q",
+    gaps = {
+      i = ws_gaps_in,
+      o = ws_gaps_out,
+    },
+    rules = {},
+  },
+  ["special:discord"] = {
+    ws_name = "discord",
+    cmd_name = "discord",
+    display_name = "Discord",
+    bind_key = "D",
+    gaps = {
+      i = ws_gaps_in,
+      o = ws_gaps_out,
+    },
+    rules = {},
+  },
 }
+for ws, spec in pairs(workspace_programs) do
+  hl.workspace_rule({
+    workspace = ws,
+    default = false,
+    default_name = spec.display_name,
+    gaps_in = spec.gaps.i,
+    gaps_out = spec.gaps.o,
+  })
+  hl.bind(main_mod .. " + SHIFT + " .. spec.bind_key,
+    hl.dsp.window.move({
+        workspace = ws
+    })
+  )
+  hl.bind(main_mod .. " + " .. spec.bind_key,
+    hl.dsp.workspace.toggle_special(spec.ws_name)
+  )
+end
 hl.on("workspace.created", function(ws)
   if not ws.is_empty then
     return
   end
-
-  local program = workspace_programs[ws.addressable_name]
-  if not program then
+  local spec = workspace_programs[ws.addressable_name]
+  if not spec then
     return
   end
-  local cmd, rules = table.unpack(program)
   local shallow_rules = {}
-  for k, v in pairs(rules) do
+  for k, v in pairs(spec.rules) do
     shallow_rules[k] = v
   end
   shallow_rules.workspace = ws.addressable_name .. " silent"
-  hl.exec_cmd(cmd, shallow_rules)
+  hl.exec_cmd(spec.cmd_name, shallow_rules)
 end)
--- stylua: ignore start
-hl.bind(main_mod .. " + SHIFT + M",
-  hl.dsp.window.move(
-      { workspace = "special:spotify" }
-  )
-)
-hl.bind(main_mod .. " + SHIFT + D",
-  hl.dsp.window.move(
-      { workspace = "special:torrent"}
-  )
-)
-hl.bind(main_mod .. " + M",
-  hl.dsp.workspace.toggle_special("spotify")
-)
-hl.bind(main_mod .. " + D",
-  hl.dsp.workspace.toggle_special("torrent")
-)
-
--- stylua: ignore end
 
 ----------------------------
 -- Windows and Workspaces --

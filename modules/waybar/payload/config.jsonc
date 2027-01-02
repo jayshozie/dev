@@ -27,11 +27,12 @@
     "modules-center": ["clock"],
     "modules-right": [
         // "temperature",
-        "custom/kb",
         // "custom/rec",
-        "custom/rss",
-        "wireplumber",
         // "network",
+        "custom/rss",
+        "custom/mako",
+        "wireplumber",
+        "custom/kb",
         "custom/net",
         "bluetooth",
         "battery",
@@ -176,6 +177,13 @@
             "default": [ "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹" ],
             "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
         }
+    },
+    "custom/mako": {
+        "format": "{}",
+        "exec": "/home/jaysh/.local/bin/scripts/waybar-mako.sh",
+        "return-type": "json",
+        "on-click": "makoctl mode -t dnd && pkill -RTMIN+69 waybar",
+        "signal": 69,
     },
     "tray": {
         "icon-size": 11,

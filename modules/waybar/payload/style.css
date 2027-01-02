@@ -47,6 +47,7 @@ tooltip {
 #bluetooth.off,
 #custom-stopped,
 #custom-rec,
+#custom-mako,
 #temperature {
     background-color: #24283b;
     color: #c0caf5;
@@ -55,12 +56,16 @@ tooltip {
     padding: 0 10px;
 
     /* Spacing BETWEEN pills */
-    margin-left: 4px;
+    margin-right: 4px;
 
     /* Vertical alignment */
     margin-top: 4px;
     margin-bottom: 4px;
     border-radius: 6px;
+}
+
+#custom-spotify {
+    margin-left: 4px;
 }
 
 #tray {
@@ -115,7 +120,7 @@ tooltip {
 /* --- SPECIFIC MODULE OVERRIDES --- */
 
 /* 1. RSS: Unread State */
-#custom-rss.unread {
+#custom-rss.unread, #custom-mako.dnd {
     background-color: #f7768e;
     color: #1a1b26;
 }
