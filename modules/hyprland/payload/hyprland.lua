@@ -534,16 +534,26 @@ hl.bind("XF86AudioPause",
 ------------------------
 -- Special Workspaces --
 ------------------------
+local ws_gaps_in = 20
+local ws_gaps_out = 40
 hl.workspace_rule({
   workspace = "special:spotify",
   default = false,
   default_name = "Spotify",
-  gaps_in = 20,
-  gaps_out = 40,
+  gaps_in = ws_gaps_in,
+  gaps_out = ws_gaps_out,
+})
+hl.workspace_rule({
+  workspace = "special:torrent",
+  default = false,
+  default_name = "qBittorrent",
+  gaps_in = ws_gaps_in,
+  gaps_out = ws_gaps_out,
 })
 -- stylua: ignore end
 local workspace_programs = {
   ["special:spotify"] = { "spotify-launcher", {} },
+  ["special:torrent"] = { "qbittorrent", {} },
 }
 hl.on("workspace.created", function(ws)
   if not ws.is_empty then
@@ -568,9 +578,18 @@ hl.bind(main_mod .. " + SHIFT + M",
       { workspace = "special:spotify" }
   )
 )
+hl.bind(main_mod .. " + SHIFT + D",
+  hl.dsp.window.move(
+      { workspace = "special:torrent"}
+  )
+)
 hl.bind(main_mod .. " + M",
   hl.dsp.workspace.toggle_special("spotify")
 )
+hl.bind(main_mod .. " + D",
+  hl.dsp.workspace.toggle_special("torrent")
+)
+
 -- stylua: ignore end
 
 ----------------------------
