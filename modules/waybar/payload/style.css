@@ -48,7 +48,8 @@ tooltip {
 #custom-stopped,
 #custom-rec,
 #custom-mako,
-#temperature {
+#temperature,
+#tray {
     background-color: #24283b;
     color: #c0caf5;
 
@@ -66,16 +67,6 @@ tooltip {
 
 #custom-spotify {
     margin-left: 4px;
-}
-
-#tray {
-    background-color: #24283b;
-    color: #c0caf5;
-    padding: 0 10px;
-    margin-right: 4px;
-    margin-top: 4px;
-    margin-bottom: 4px;
-    border-radius: 6px;
 }
 
 /* Reset internal label margins to prevent double-spacing issues */
